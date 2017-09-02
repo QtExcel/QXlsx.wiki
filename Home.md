@@ -1,6 +1,6 @@
 # Welcome to the QtXlsxWriter-Static wiki!
 
-*Read this in other languages: [English](https://github.com/j2doll/QtXlsxWriter-Static/wiki), [한국어](README.ko.md)*
+> *Read this in other languages: [English](https://github.com/j2doll/QtXlsxWriter-Static/wiki), [한국어](README.ko.md)*
 
 1. Install Qt5 from [Qt Company](https://www.qt.io)
  
