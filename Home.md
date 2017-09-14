@@ -1,4 +1,4 @@
-# Welcome to the QtXlsxWriter-Static wiki!
+# Welcome to the QtXlsx wiki!
 
 > *Read this in other languages: [English](https://github.com/j2doll/QtXlsxWriter-Static/wiki), [한국어](https://github.com/j2doll/QtXlsxWriter-Static/wiki/Home.KR)*
 
