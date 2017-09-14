@@ -1,6 +1,6 @@
 # Welcome to the QtXlsx wiki!
 
-> *Read this in other languages: [English](https://github.com/j2doll/QtXlsxWriter-Static/wiki), [한국어](https://github.com/j2doll/QtXlsxWriter-Static/wiki/Home.KR)*
+> *Read this in other languages: [English](https://github.com/j2doll/QtXlsx/wiki), [한국어](https://github.com/j2doll/QtXlsx/wiki/Home.KR)*
 
 1. Install Qt5 from [Qt Company](https://www.qt.io)
  
