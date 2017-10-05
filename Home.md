@@ -7,7 +7,7 @@
 2. Clone github source code
  > git clone https://github.com/j2doll/QXlsx.git
 
-3. Build QtXlsx project
+3. Build QXlsx project
  > cd QXlsx<br />
  > qmake QXlsx.pro<br />
  > make<br /> 
