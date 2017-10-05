@@ -1,15 +1,15 @@
 # Welcome to the QtXlsx wiki!
 
-> *Read this in other languages: [English](https://github.com/j2doll/QtXlsx/wiki), [한국어](https://github.com/j2doll/QtXlsx/wiki/Home.KR)*
+> *Read this in other languages: [English](https://github.com/j2doll/QXlsx/wiki), [한국어](https://github.com/j2doll/QXlsx/wiki/Home.KR)*
 
 1. Install Qt5 from [Qt Company](https://www.qt.io)
  
 2. Clone github source code
- > git clone https://github.com/j2doll/QtXlsx.git
+ > git clone https://github.com/j2doll/QXlsx.git
 
 3. Build QtXlsx project
- > cd QtXlsx<br />
- > qmake QtXls.pro<br />
+ > cd QXlsx<br />
+ > qmake QXlsx.pro<br />
  > make<br /> 
 
 4. Build HelloExample
