@@ -1,4 +1,5 @@
 Test Environment is below.
+- Qt 5.9.2 (MingW/Windows 32bit)
 - Qt 5.9.1 (Visual Studio 2017/Windows 64bit)
 - Qt 5.9.1 (Visual Studio 2017/Windows 32bit)
 - Qt 5.9.1 (MingW/Windows 32bit)
