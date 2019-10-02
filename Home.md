@@ -1,4 +1,4 @@
-# QtXlsx wiki
+# QXlsx wiki
 
 - If you would like to participate in the wiki, please submit an issue or proceed with a Pull Request. :smile:
 
