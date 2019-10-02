@@ -15,6 +15,8 @@
 		if (cell != NULL)
 		{
 			QVariant readValue = cell->readValue();
+			// Type of readValue is string, number, date/time, etc.
+			// See QVariant::type() 
 		}
 	}
 ```
