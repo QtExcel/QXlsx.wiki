@@ -1,7 +1,5 @@
 # Welcome to the QtXlsx wiki!
 
-> *Read this in other languages: [English](https://github.com/j2doll/QXlsx/wiki), [한국어](https://github.com/j2doll/QXlsx/wiki/Home.KR)*
-
 1. Basic reading data.
 
 ```cpp
@@ -28,11 +26,18 @@
 3. Add sheet
 
 ```cpp
-		xlsx.addSheet("added sheet"); 
-		xlsx.write(2, 2, "hello"); // current sheet is 'added sheet'.
+	xlsx.addSheet("added sheet"); // current sheet is 'added sheet'.
+	xlsx.write(2, 2, "hello"); 
 ```
 
+4. Read sheet data
 
-
-
+```cpp
+	xlsx.selectSheet("added sheet"); // current sheet is 'added sheet'.
+	Cell* cell = xlsx.cellAt(row, col);
+	if (cell != NULL)
+	{
+		QVariant readValue = cell->readValue();
+	}	
+```
 
