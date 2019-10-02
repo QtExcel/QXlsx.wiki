@@ -1,6 +1,10 @@
-# Welcome to the QtXlsx wiki!
+# QtXlsx wiki
 
-1. Basic reading data.
+- If you would like to participate in the wiki, please submit an issue or proceed with a Pull Request. :smile:
+
+## Examples
+
+:one: Basic reading data.
 
 ```cpp
 	QXlsx::Document xlsx("ReadExcel.xlsx");
@@ -14,7 +18,7 @@
 		}
 	}
 ```
-2. Basic writing data.
+:two: Basic writing data.
 		
 ```cpp
 	QXlsx::Document xlsx;			
@@ -23,14 +27,14 @@
 	xlsx.write(row, col, writeValue);
 ```
 
-3. Add sheet
+:three: Add sheet
 
 ```cpp
 	xlsx.addSheet("added sheet"); // current sheet is 'added sheet'.
 	xlsx.write(2, 2, "hello"); 
 ```
 
-4. Read sheet data
+:four: Read sheet data
 
 ```cpp
 	xlsx.selectSheet("added sheet"); // current sheet is 'added sheet'.
@@ -41,11 +45,11 @@
 	}	
 ```
 
-5. Read all sheets data
+:five: Read all sheets data
 
 ```cpp
 	int sheetIndexNumber = 0;
-    foreach( QString curretnSheetName, xlsxDoc.sheetNames() )
+	foreach( QString curretnSheetName, xlsxDoc.sheetNames() )
     {
 		// get current sheet 
         QXlsx::AbstractSheet* currentSheet = xlsxDoc.sheet( curretnSheetName );
@@ -97,7 +101,7 @@
             for (int cc = 0; cc < maxCol; cc++)
             {
                 QString strCell = cellValues[rc][cc];
-				qDebug() << " row = " << rc << " col = " << cc 
+				qDebug() << "( row : " << rc << ", col : " << cc << ") "
 				         << strCell; // display cell value
             }
         }
