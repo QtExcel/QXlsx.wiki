@@ -112,5 +112,84 @@
     }
 ```
 
+:six: Date and time (1)
 
+- https://github.com/QtExcel/QXlsx/issues/50
 
+- Code 
+
+```cpp
+using namespace QXlsx;
+
+Document doc;
+doc.addSheet("TestWorksheet");
+
+QVariant expected = QDateTime::currentDateTimeUtc();
+assert(doc.write("A1", expected));
+
+QVariant actual;
+auto cell = doc.cellAt("A1"); // get cell pointer.
+if ( cell != nullptr)
+    actual = cell->readValue();
+
+qDebug() << (actual == expected ? "Values are the same" : "Values are Not the same");
+qDebug() << "Expected:" << expected.toString() << expected.type();
+qDebug() << "Actual:" << actual.toString() << actual.type();
+
+doc.saveAs("EA.xlsx");
+```
+
+- Output 
+
+```
+Values are Not the same
+Expected: "2019-10-11T12:24:57.422Z" QVariant::QDateTime
+Actual: "43749.89233127315" QVariant::double
+```
+
+:seven: Date and time (2)
+
+- https://github.com/QtExcel/QXlsx/issues/50
+
+- Code 
+
+```cpp
+QString fileName = QUuid::createUuid().toString() + ".xlsx";
+QFile::remove(fileName);
+
+auto docW = new QXlsx::Document(fileName);
+docW->addSheet("TestWorksheet");
+
+QVariant expected = QDateTime::currentDateTimeUtc();
+assert(docW->write("A1", expected));
+
+docW->save();
+delete docW;
+
+auto docR = new QXlsx::Document(fileName);
+docR->load();
+
+QVariant actual;
+auto cell = docR->cellAt("A1"); // get cell pointer.
+if ( cell != nullptr)
+    actual = cell->readValue();
+
+auto expectedTime = expected.toDateTime();
+auto actualTime = actual.toDateTime();
+qDebug() << (actualTime == expectedTime ? "Values are the same" : "Values are Not the same");
+qDebug() << "Expected:" << expectedTime.toString(Qt::DateFormat::ISODate);
+qDebug() << "Actual:" << actualTime.toString(Qt::DateFormat::ISODate);
+
+delete docR;
+QFile::remove(fileName);
+```
+
+- Output
+
+```
+expected.type() :  QVariant::QDateTime
+actual.type() :  QVariant::QTime
+Values are Not the same
+Expected: "2019-10-11T12:38:23Z"
+Actual: ""
+```
