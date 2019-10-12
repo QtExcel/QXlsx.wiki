@@ -4,7 +4,7 @@
 
 ## Examples
 
-:one: Basic reading data.
+:one: Reading data
 
 ```cpp
 using namespace QXlsx;
@@ -16,7 +16,7 @@ if (!doc.load())
 int row = 1; int col = 1;
 QVariant var = doc.read( row, col );
 ```
-:two: Basic writing data.
+:two: Writing data
 		
 ```cpp
 QVariant writeValue = QString("hello");
@@ -165,56 +165,3 @@ QVariant::double QVariant(double, 0.422975)
 QVariant::double QVariant(double, 40000)
 ```
 
-:eight: date and time (3)
-
-- More example
-
-- Code
-
-```cpp
-using namespace QXlsx;
-
-Document doc;
-
-doc.write( "A1", QVariant(QDateTime::currentDateTimeUtc()) );
-doc.write( "A2", QVariant(double(10.5)) );
-doc.write( "A3", QVariant(QDate(2019, 10, 9)) );
-doc.write( "A4", QVariant(QTime(10, 9, 5)) );
-doc.write( "A5", QVariant((int) 40000) );
-
-qDebug() << "doc.read()";
-qDebug() << doc.read( 1, 1 ).type() << doc.read( 1, 1 );
-qDebug() << doc.read( 2, 1 ).type() << doc.read( 2, 1 );
-qDebug() << doc.read( 3, 1 ).type() << doc.read( 3, 1 );
-qDebug() << doc.read( 4, 1 ).type() << doc.read( 4, 1 );
-qDebug() << doc.read( 5, 1 ).type() << doc.read( 5, 1 );
-qDebug() << "\n";
-
-qDebug() << "doc.cellAt()->value()";
-qDebug() << doc.cellAt( 1, 1 )->value().type() << doc.cellAt( 1, 1 )->value();
-qDebug() << doc.cellAt( 2, 1 )->value().type() << doc.cellAt( 2, 1 )->value();
-qDebug() << doc.cellAt( 3, 1 )->value().type() << doc.cellAt( 3, 1 )->value();
-qDebug() << doc.cellAt( 4, 1 )->value().type() << doc.cellAt( 4, 1 )->value();
-qDebug() << doc.cellAt( 5, 1 )->value().type() << doc.cellAt( 5, 1 )->value();
-
-doc.saveAs("datetime.xlsx");
-```
-
-- Output
-
-```
-doc.read()
-QVariant::QDateTime QVariant(QDateTime, QDateTime(2019-10-12 01:25:59.047 대한민국 표준시 Qt::LocalTime))
-QVariant::double QVariant(double, 10.5)
-QVariant::QDate QVariant(QDate, QDate("2019-10-09"))
-QVariant::QTime QVariant(QTime, QTime("10:09:05.000"))
-QVariant::double QVariant(double, 40000)
-
-
-doc.cellAt()->value()
-QVariant::double QVariant(double, 43750.1)
-QVariant::double QVariant(double, 10.5)
-QVariant::double QVariant(double, 43747)
-QVariant::double QVariant(double, 0.422975)
-QVariant::double QVariant(double, 40000)
-```
