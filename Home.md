@@ -4,7 +4,7 @@
 
 ## FAQ
 
-- See [FAQ](FAQ.md) for more information.
+- See [FAQ](https://github.com/QtExcel/QXlsx/wiki/FAQ) for more information.
 
 ## Examples
 
