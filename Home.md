@@ -2,9 +2,13 @@
 
 - If you would like to participate in the wiki, please submit an issue or proceed with a Pull Request. :smile:
 
+## FAQ
+
+- See [FAQ](FAQ.md) for more information.
+
 ## Examples
 
-:one: Reading data
+:one: Reading cell data
 
 ```cpp
 using namespace QXlsx;
@@ -15,11 +19,14 @@ if (!doc.load())
 
 int row = 1; int col = 1;
 QVariant var = doc.read( row, col );
+// check type of var for more information
+qDebug() << var.toString(); 
 ```
-:two: Writing data
+
+:two: Writing cell data
 		
 ```cpp
-QVariant writeValue = QString("hello");
+QVariant writeValue = QString("hello"); // you can use QString, double(or int), QDateTime, QDate, QTime
 int row = 1; int col = 1;
 doc.write(row, col, writeValue);
 
@@ -34,7 +41,7 @@ int row = 1; int col = 1;
 QVariant var = doc.read( row, col );
 ```
 
-:four: Read sheet data
+:four: Select sheet
 
 ```cpp
 doc.selectSheet("added sheet"); // select a sheet. current sheet is 'added sheet'.
@@ -164,4 +171,3 @@ QVariant::double QVariant(double, 43747)
 QVariant::double QVariant(double, 0.422975)
 QVariant::double QVariant(double, 40000)
 ```
-
