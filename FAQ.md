@@ -8,7 +8,7 @@
   - No. If you want a password function in excel, use [QXlnt](https://github.com/QtExcel/Qxlnt).
 
 - Does QXlsx provide thread-safe?  
-  - No. Not supported. Use QMutex outside of QXlsx library.
+  - No. Use QMutex outside of QXlsx library.
 
 - Does QXlsx support printing to a printer?
   - No. Not supported. Use other code for printing.
@@ -22,3 +22,6 @@
     - https://github.com/dbzhang800/QtXlsxWriter 
     - https://github.com/VSRonin/QtXlsxWriter
   - I also would like to thank the two people for their amazing work. Thank you.
+
+- Does QXlsx support locking for cells?
+  - No.
