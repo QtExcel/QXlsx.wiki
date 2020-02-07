@@ -171,3 +171,22 @@ QVariant::double QVariant(double, 43747)
 QVariant::double QVariant(double, 0.422975)
 QVariant::double QVariant(double, 40000)
 ```
+
+:seven: Colors of a cell
+
+```
+void printColor(Cell* cell)
+{
+    if ( NULL == cell )
+        return;
+
+     QColor clrForeGround = cell->format().patternForegroundColor();
+     QColor clrBackGround = cell->format().patternBackgroundColor();
+
+     if ( clrForeGround.isValid() &&
+          clrBackGround.isValid() )
+     {
+           qDebug() << "[debug] color : " << clrForeGround << clrBackGround;
+     }
+}
+```
