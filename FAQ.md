@@ -24,4 +24,8 @@
   - I also would like to thank the two people for their amazing work. Thank you.
 
 - Does QXlsx support locking for cells?
-  - No.
+  - No. multi-thread and concurrency is not supported. Use your own lock, mutex and semaphore.
+
+- Does QXlsx support  strict format? (not transitional mode)
+  - No. See the link for more information. https://github.com/QtExcel/QXlsx/issues/68#issuecomment-587438003
+
