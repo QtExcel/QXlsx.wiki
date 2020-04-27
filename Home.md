@@ -174,7 +174,7 @@ QVariant::double QVariant(double, 40000)
 
 :seven: Colors of a cell
 
-```
+```cpp
 void printColor(Cell* cell)
 {
     if ( NULL == cell )
