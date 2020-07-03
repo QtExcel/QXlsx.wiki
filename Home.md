@@ -58,10 +58,10 @@ Document xlsxDoc;
 // ...
 
 int sheetIndexNumber = 0;
-foreach( QString curretnSheetName, xlsxDoc.sheetNames() )
+foreach( QString currentSheetName, xlsxDoc.sheetNames() )
 {
 	// get current sheet 
-	AbstractSheet* currentSheet = xlsxDoc.sheet( curretnSheetName );
+	AbstractSheet* currentSheet = xlsxDoc.sheet( currentSheetName );
 	if ( NULL == currentSheet )
 		continue;
 
