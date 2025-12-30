@@ -2,9 +2,13 @@
 
 - If you would like to participate in the wiki, please submit an issue or proceed with a Pull Request. :smile:
 
+<br />
+
 ## FAQ
 
 - See [FAQ](https://github.com/QtExcel/QXlsx/wiki/FAQ) for more information.
+
+<br />
 
 ## Examples
 
@@ -23,6 +27,8 @@ QVariant var = doc.read( row, col );
 qDebug() << var.toString(); 
 ```
 
+<br />
+
 :two: Writing cell data
 		
 ```cpp
@@ -33,6 +39,8 @@ doc.write(row, col, writeValue);
 doc.saveAs("datetime.xlsx");
 ```
 
+<br />
+
 :three: Add sheet
 
 ```cpp
@@ -41,6 +49,8 @@ int row = 1; int col = 1;
 QVariant var = doc.read( row, col );
 ```
 
+<br />
+
 :four: Select sheet
 
 ```cpp
@@ -48,6 +58,8 @@ doc.selectSheet("added sheet"); // select a sheet. current sheet is 'added sheet
 int row = 1; int col = 1;
 QVariant var = doc.read( row, col );
 ```
+
+<br />
 
 :five: Read all sheets data
 
@@ -120,6 +132,8 @@ foreach( QString currentSheetName, xlsxDoc.sheetNames() )
 }
 ```
 
+<br />
+
 :six: Date and time
 
 - Code 
@@ -155,7 +169,7 @@ doc.saveAs("datetime.xlsx");
 
 - Output
 
-```
+```cpp
 doc.read()
 QVariant::QDateTime QVariant(QDateTime, QDateTime(2019-10-12 01:25:59.047 대한민국 표준시 Qt::LocalTime))
 QVariant::double QVariant(double, 10.5)
@@ -171,6 +185,8 @@ QVariant::double QVariant(double, 43747)
 QVariant::double QVariant(double, 0.422975)
 QVariant::double QVariant(double, 40000)
 ```
+
+<br />
 
 :seven: Colors of a cell
 
@@ -190,3 +206,40 @@ void printColor(Cell* cell)
      }
 }
 ```
+
+<br />
+
+:eight: sax reader method that uses less RAM memory.
+
+```cpp
+void dump_all_sheets_sax(QXlsx::Document& doc)
+{
+    QXlsx::sax_options opt;
+    opt.resolve_shared_strings = true;     // If there are many strings, set to false to save more RAM (but sharedString index may be output instead)
+    opt.read_formulas_as_text  = true;     // Output formula as string instead of result value (set false if not needed)
+    opt.stop_on_empty_sheetdata = false;   // Continue even if sheetData is empty
+
+    const QStringList sheets = doc.sheetNames();
+    qInfo() << "sheet count:" << sheets.size();
+
+    for (const QString& sheet_name : sheets) {
+        qInfo().noquote() << "\n=== SHEET:" << sheet_name << "===";
+
+        const bool ok = doc.read_sheet_sax(
+            sheet_name,
+            opt,
+            [&](const QXlsx::sax_cell& cell) -> bool {
+                qDebug().noquote()
+                << QString("%1!R%2C%3 = %4")
+                        .arg(cell.sheet_name)
+                        .arg(cell.row)
+                        .arg(cell.col)
+                        .arg(cell.value.toString());
+                return true; // continue
+            });
+
+        qInfo() << "sheet done:" << sheet_name << "ok=" << ok;
+    }
+}
+```
+
