@@ -1,8 +1,8 @@
 # QXlsx FAQ
 
 - What version of Qt is supported?
-  - Use Qt 5. You can use the latest version. If a problem occurs, please leave an issue. https://github.com/QtExcel/QXlsx/issues
-  - Do not use Qt4.
+  - Use Qt ~~5~~ 6. You can use the latest version. If a problem occurs, please leave an issue. https://github.com/QtExcel/QXlsx/issues
+  - Do not use old Qt.
 
 - Does QXlsx support password function?
   - No. If you want a password function in excel, use [QXlnt](https://github.com/QtExcel/Qxlnt).
